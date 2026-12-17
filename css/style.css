@@ -789,16 +789,16 @@ button {
   right: -6px;
   bottom: 4px;
   z-index: 3;
-  display: flex;
-  align-items: center;
-  gap: 9px;
+  display: grid;
+  place-items: center;
   width: 106px;
   height: 106px;
-  padding: 12px;
+  padding: 14px;
   border: 3px solid var(--bg);
   border-radius: 50%;
   background: linear-gradient(140deg, #e11d48 0%, #c91842 58%, #9f1239 100%);
   color: #fff;
+  text-align: center;
   box-shadow:
     0 18px 38px -12px rgba(225, 29, 72, 0.75),
     inset 0 1px 0 rgba(255, 255, 255, 0.3);
@@ -806,21 +806,12 @@ button {
   animation: stickerFloat 6s ease-in-out infinite;
 }
 
-.hero__sticker-num {
-  font-family: var(--font-display);
-  font-size: 1.9rem;
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -0.05em;
-}
-
 .hero__sticker-text {
   font-family: var(--font-display);
-  font-size: 0.56rem;
-  font-weight: 700;
-  line-height: 1.32;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
+  font-size: 1.4rem;
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
 }
 
 /* ---------- 7. Home: catalogue ---------- */
