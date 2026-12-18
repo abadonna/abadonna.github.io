@@ -39,6 +39,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Montserrat:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/style.css">
     <script src="../js/main.js"></script>
+    <script src="../js/gallery.js"></script>
   </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -119,7 +120,7 @@
         <article class="game-article">
           <header class="game-article__header">
             <p class="eyebrow">About the game</p>
-            <h1 class="game-article__title">StripoRama</h1>
+            <h1 class="game-article__title">Striporama</h1>
             <p class="game-article__lead">A wildly funny narrative puzzle game. Cast actors, build scenes and direct the spiciest scripts at Nude York Film Academy.</p>
           </header>
 
@@ -129,6 +130,24 @@
             <p>Now, Jerry finds himself sitting for the entrance exam of the infamous Nude York Film Academy. To get his acceptance letter, he has to prove he has the chops to write and direct the spiciest and funniest adult scripts in the industry!</p>
             <p>Welcome to Striporama, a wildly fun narrative puzzle game where humor meets sex and sometimes meets logic.</p>
           </div>
+
+          <div class="gallery-wrapper">
+            <button class="gallery-btn prev" onclick="scrollGallery(-1)">&#10094;</button>
+            
+            <div class="gallery-track" id="game-gallery">
+              <img src="gallery/striporama1.jpg" alt="Screenshot 1">
+              <img src="gallery/striporama2.jpg" alt="Screenshot 2">
+              <img src="gallery/striporama3.jpg" alt="Screenshot 3">
+              <img src="gallery/striporama4.jpg" alt="Screenshot 4">
+              <img src="gallery/striporama5.jpg" alt="Screenshot 5">
+              <img src="gallery/striporama6.jpg" alt="Screenshot 6">
+              <img src="gallery/striporama7.jpg" alt="Screenshot 7">
+              <img src="gallery/striporama8.jpg" alt="Screenshot 8">
+            </div>
+            
+            <button class="gallery-btn next" onclick="scrollGallery(1)">&#10095;</button>
+          </div>
+
         </article>
 
         <aside class="buy-card" aria-label="Get StripoRama on Steam">

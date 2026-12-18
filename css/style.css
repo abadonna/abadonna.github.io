@@ -2532,6 +2532,55 @@ button {
   }
 }
 
+/* -------------gallery ----------- */
+
+.gallery-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  margin: 20px auto;
+  overflow: hidden;
+}
+
+.gallery-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none; /* hides scrollbar in Firefox */
+}
+
+.gallery-track::-webkit-scrollbar {
+  display: none; /* hides scrollbar in Chrome/Safari */
+}
+
+.gallery-track img {
+  width: 100%;
+  flex-shrink: 0;
+  scroll-snap-align: start;
+  display: block;
+}
+
+.gallery-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  border: none;
+  font-size: 24px;
+  padding: 12px 16px;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.gallery-btn:hover {
+  background: rgba(0, 0, 0, 0.9);
+}
+
+.gallery-btn.prev { left: 10px; }
+.gallery-btn.next { right: 10px; }
+
 /* ---------- 14. Reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
