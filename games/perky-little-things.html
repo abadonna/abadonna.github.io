@@ -39,6 +39,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Montserrat:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/style.css">
     <script src="../js/main.js"></script>
+    <script src="../js/gallery.js"></script>
   </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -130,6 +131,18 @@
             <p>Explore various scenarios and put the hidden objects in the right places for your “naughty” satisfaction. Relax and unwind as you find yourself laughing uncontrollably through different scandalous levels.</p>
             <p>Each level offers unique and different experiences with over 50 crazy animations for you to enjoy. Jump in and see what kind of fun you can get into.</p>
           </div>
+
+          <div class="gallery-wrapper">
+            <button class="gallery-btn prev" onclick="scrollGallery(-1)">&#10094;</button>
+            <div class="gallery-track" id="game-gallery">
+                <img src="gallery/perky1.jpg" alt="Screenshot 1">
+                <img src="gallery/perky2.jpg" alt="Screenshot 2">
+                <img src="gallery/perky3.jpg" alt="Screenshot 3">
+                <img src="gallery/perky4.jpg" alt="Screenshot 4">
+            </div>
+            <button class="gallery-btn next" onclick="scrollGallery(1)">&#10095;</button>
+          </div>
+
         </article>
 
         <aside class="buy-card" aria-label="Get Perky Little Things on Steam">

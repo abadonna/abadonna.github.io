@@ -39,6 +39,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Montserrat:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/style.css">
     <script src="../js/main.js"></script>
+    <script src="../js/gallery.js"></script>
   </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -130,6 +131,18 @@
             <p>Old friends and new enemies. Search for the truth, for loyalty and sanity - but all you can find here is redemption, betrayal and death.</p>
             <p class="game-signoff">Welcome to Metropolis.</p>
           </div>
+
+          <div class="gallery-wrapper">
+            <button class="gallery-btn prev" onclick="scrollGallery(-1)">&#10094;</button>
+            <div class="gallery-track" id="game-gallery">
+                <img src="gallery/metro1.jpg" alt="Screenshot 1">
+                <img src="gallery/metro2.jpg" alt="Screenshot 2">
+                <img src="gallery/metro3.jpg" alt="Screenshot 3">
+                <img src="gallery/metro4.jpg" alt="Screenshot 4">
+            </div>
+            <button class="gallery-btn next" onclick="scrollGallery(1)">&#10095;</button>
+          </div>
+
         </article>
 
         <aside class="buy-card" aria-label="Get Metropolis on Steam">

@@ -39,6 +39,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Montserrat:wght@600;700;800;900&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/style.css">
     <script src="../js/main.js"></script>
+    <script src="../js/gallery.js"></script>
   </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -128,6 +129,21 @@
             <p>The Allure of Wanton Cove is a dark tale of horror in the vein of HP Lovecraft and drawing from the same mythos.</p>
             <p>In this remake of the erotic classic of the same name, you take on the part of a washed up former detective who could never let go of the last terrible case he worked. Content to drink himself to death, his former partner comes knocking, begging for help. Help he is loath to give, but when offered a tantalizing clue that could finally unravel the case that plagues his every waking thought, he accepts, having no idea that the truth he will find is infinitely more terrible than what already haunts him.</p>
           </div>
+
+          <div class="gallery-wrapper">
+            <button class="gallery-btn prev" onclick="scrollGallery(-1)">&#10094;</button>
+            
+            <div class="gallery-track" id="game-gallery">
+              <img src="gallery/allure1.jpg" alt="Screenshot 1">
+              <img src="gallery/allure2.jpg" alt="Screenshot 2">
+              <img src="gallery/allure3.jpg" alt="Screenshot 3">
+              <img src="gallery/allure4.jpg" alt="Screenshot 4">
+              <img src="gallery/allure5.jpg" alt="Screenshot 5">
+            </div>
+            
+            <button class="gallery-btn next" onclick="scrollGallery(1)">&#10095;</button>
+          </div>
+
         </article>
 
         <aside class="buy-card" aria-label="Get The Allure Of Wanton Cove on Steam">
@@ -144,7 +160,10 @@
             Buy / View on Steam
             <svg class="btn__icon btn__icon--arrow icon-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <p class="buy-card__note">Opens on Steam in a new tab. To see adult titles, make sure mature content is enabled in your Steam account preferences.</p>
+          <a class="btn btn--block btn--online" href="https://luxobscura.itch.io/wanton-cove" target="_blank" rel="noopener noreferrer">
+            Play in browser
+            <svg class="btn__icon btn__icon--arrow icon-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
           <dl class="buy-card__facts">
             <div><dt>Developer</dt><dd>Ktulhu Solutions</dd></div>
             <div><dt>Platform</dt><dd>Steam · PC</dd></div>
