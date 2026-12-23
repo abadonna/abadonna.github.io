@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StripoRama — Pitch Deck</title>
+<meta name="description" content="StripoRama pitch deck — an 18+ narrative puzzle game by Ktulhu Solutions. Storyteller, only raunchier.">
+<link rel="stylesheet" href="fonts.css">
+<style>
+/* ============================================================
+   StripoRama — Pitch Deck
+   1280 × 720 (16:9) · 11 slides · HTML/CSS → PDF (Chrome)
+   ============================================================ */
+
+:root{
+  --ink:#0c1220;
+  --ink-2:#131c30;
+  --ink-3:#1a2540;
+  --forest:#0d2a21;
+  --cream:#fff3dc;
+  --paper:#f7ead1;
+  --paper-hi:#fff8ea;
+  --gold:#ffb51b;
+  --gold-2:#ffd45a;
+  --gold-3:#ffe7a8;
+  --red:#e6462a;
+  --red-2:#c5341c;
+  --brown:#4a1d07;
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+html,body{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+body{ background:#16171c; font-family:'DM Sans',sans-serif; color:var(--cream); -webkit-font-smoothing:antialiased; }
+img{ display:block; }
+a{ color:inherit; }
+
+/* ---------- deck / screen preview ---------- */
+.deck{ display:flex; flex-direction:column; align-items:center; gap:28px; padding:28px 0 48px; }
+.slide{
+  position:relative; width:1280px; height:720px; flex:none; overflow:hidden;
+  isolation:isolate; background-color:var(--ink); color:var(--cream);
+  box-shadow:0 20px 60px rgba(0,0,0,.5);
+}
+html.bare body{ background:#000; }
+html.bare .deck{ display:block; padding:0; }
+html.bare .slide{ box-shadow:none; }
+
+/* ---------- colour themes ---------- */
+.slide--light{
+  color:var(--ink); background-color:var(--paper);
+  background-image:
+    radial-gradient(900px 520px at 8% -12%, rgba(255,255,255,.8), transparent 60%),
+    radial-gradient(rgba(12,18,32,.065) 1.1px, transparent 1.3px);
+  background-size:auto, 15px 15px;
+}
+.slide--dark{
+  background-color:var(--ink);
+  background-image:
+    radial-gradient(820px 560px at 88% -12%, #1f3054 0%, transparent 62%),
+    radial-gradient(700px 520px at 0% 112%, #1c1810 0%, transparent 60%);
+}
+.slide--forest{
+  background-color:var(--forest);
+  background-image:
+    radial-gradient(720px 520px at 100% 0%, #1b4a39 0%, transparent 60%),
+    radial-gradient(700px 520px at 0% 112%, #09211a 0%, transparent 60%),
+    radial-gradient(rgba(255,243,220,.06) 1.1px, transparent 1.3px);
+  background-size:auto, auto, 16px 16px;
+}
+.slide--red{
+  color:var(--cream); background-color:var(--red);
+  background-image:
+    radial-gradient(820px 540px at 92% -12%, #ff6c47 0%, transparent 60%),
+    radial-gradient(720px 540px at 0% 116%, #b62c15 0%, transparent 65%),
+    radial-gradient(rgba(12,18,32,.10) 1.1px, transparent 1.3px);
+  background-size:auto, auto, 15px 15px;
+}
+
+/* ---------- shared ---------- */
+.c-gold{ color:var(--gold); }
+.c-red{ color:var(--red); }
+
+.display{
+  font-family:'Titan One',sans-serif; font-weight:400; text-transform:uppercase;
+  line-height:.94; letter-spacing:.004em;
+}
+
+.eyebrow{
+  display:flex; align-items:center; gap:12px;
+  font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:18px;
+  letter-spacing:.22em; text-transform:uppercase; line-height:1; color:var(--red);
+}
+.eyebrow b{
+  display:inline-grid; place-items:center; height:26px; min-width:36px; padding:0 8px;
+  background:var(--red); color:var(--cream); font-weight:800; font-size:15px;
+  letter-spacing:.1em; border-radius:4px;
+}
+.slide--dark .eyebrow, .slide--forest .eyebrow{ color:var(--gold); }
+.slide--dark .eyebrow b, .slide--forest .eyebrow b{ background:var(--gold); color:var(--ink); }
+.slide--red .eyebrow{ color:var(--cream); }
+.slide--red .eyebrow b{ background:var(--ink); color:var(--cream); }
+
+.foot{
+  position:absolute; left:72px; right:72px; bottom:24px; z-index:10;
+  display:flex; justify-content:space-between; align-items:center;
+  font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:13px;
+  letter-spacing:.18em; text-transform:uppercase;
+}
+.slide--light .foot, .slide--red .foot{ color:var(--ink); opacity:.62; }
+.slide--dark .foot, .slide--forest .foot{ color:var(--cream); opacity:.55; }
+.slide--red .foot{ color:var(--cream); }
+
+/* polaroid-ish picture frame */
+.pf{
+  position:absolute; background:var(--cream); border-radius:3px;
+  box-shadow:10px 12px 0 rgba(0,0,0,.3);
+}
+.pf img{ width:100%; height:auto; border-radius:2px; }
+
+/* masking tape */
+.tape{
+  position:absolute; width:112px; height:28px; z-index:4;
+  background:linear-gradient(180deg, rgba(255,228,140,.95), rgba(244,204,96,.9));
+  box-shadow:2px 2px 0 rgba(0,0,0,.18);
+  clip-path:polygon(0 10%, 5% 0, 100% 8%, 96% 50%, 100% 92%, 4% 100%, 0 70%, 4% 42%);
+}
+.tape--tl{ left:-36px; top:-14px; transform:rotate(-38deg); }
+.tape--tr{ right:-36px; top:-14px; transform:rotate(38deg); }
+
+/* 18+ sticker */
+.disc{
+  position:absolute; z-index:6; display:grid; place-items:center;
+  border-radius:50%; background:var(--red); color:var(--cream);
+  border:4px solid var(--cream); font-family:'Barlow Condensed',sans-serif;
+  font-weight:800; font-size:36px; line-height:1;
+  box-shadow:5px 6px 0 rgba(0,0,0,.3); transform:rotate(9deg);
+}
+
+/* handwritten notes */
+.hand{ font-family:'Caveat',cursive; font-weight:700; }
+
+/* ============================================================
+   01 · COVER
+   ============================================================ */
+.s1{
+  background-color:var(--ink);
+  background-image:
+    radial-gradient(780px 580px at 12% 6%, #1c2e50 0%, transparent 62%),
+    radial-gradient(640px 540px at 94% 88%, #2e1e0b 0%, transparent 68%);
+}
+.s1__dots{
+  position:absolute; inset:0;
+  background-image:radial-gradient(rgba(255,243,220,.075) 1.1px, transparent 1.3px);
+  background-size:16px 16px;
+  -webkit-mask-image:linear-gradient(90deg,#000 0%, transparent 68%);
+  mask-image:linear-gradient(90deg,#000 0%, transparent 68%);
+}
+.s1__top{
+  position:absolute; left:72px; right:72px; top:40px; z-index:5;
+  display:flex; justify-content:space-between; align-items:center;
+}
+.brand{
+  display:flex; align-items:center; gap:11px; color:var(--cream);
+  font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:17px;
+  letter-spacing:.2em; text-transform:uppercase; line-height:1;
+}
+.brand__mark{ width:28px; height:28px; color:var(--gold); flex:none; }
+.brand__mark svg{ width:100%; height:100%; display:block; }
+.brand__sep{ width:26px; height:1.5px; background:var(--gold); opacity:.8; }
+.brand__meta{ color:rgba(255,243,220,.6); font-weight:600; }
+.s1__copy{ position:absolute; left:72px; top:116px; width:700px; z-index:4; }
+.s1 .eyebrow{ color:var(--gold); font-size:19px; letter-spacing:.25em; }
+.cover-logo{
+  margin-top:16px; font-family:'Titan One',sans-serif; font-weight:400;
+  font-size:152px; line-height:.8; letter-spacing:.004em; text-transform:uppercase;
+}
+.cover-logo__line{
+  position:relative; display:block; width:max-content; padding-right:.1em;
+  color:#ffc22e;
+  -webkit-text-stroke:16px var(--brown);
+  paint-order:stroke fill;
+  text-shadow:0 13px 0 rgba(0,0,0,.42);
+}
+.s1__tagline{
+  margin-top:28px; font-weight:700; font-size:31px; letter-spacing:-.015em;
+  color:var(--cream); line-height:1.15;
+}
+.s1__tagline span{ color:var(--gold); }
+.s1__lead{
+  margin-top:14px; width:560px; font-size:19.5px; line-height:1.5;
+  color:rgba(255,243,220,.8);
+}
+.s1__chips{ list-style:none; display:flex; gap:10px; margin-top:24px; }
+.s1__chips li{
+  font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:15.5px;
+  letter-spacing:.15em; text-transform:uppercase; line-height:1;
+  padding:9px 15px 8px; border-radius:999px;
+  border:1.5px solid rgba(255,243,220,.28); color:rgba(255,243,220,.86); white-space:nowrap;
+}
+.s1__chips li:first-child{ background:var(--gold); border-color:var(--gold); color:var(--ink); }
+.s1__poster{
+  right:76px; top:40px; padding:10px; transform:rotate(1.6deg); z-index:3;
+  box-shadow:24px 26px 0 rgba(0,0,0,.42);
+}
+.s1__poster img{ width:412px; height:auto; }
+.s1__poster::before{
+  content:""; position:absolute; inset:-18px -18px 18px 18px; z-index:-1;
+  border:1.5px solid rgba(255,181,27,.34); border-radius:6px;
+}
+.s1__disc{ left:1144px; top:24px; width:90px; height:90px; font-size:37px; z-index:7; }
+.s1__note{
+  position:absolute; left:616px; top:608px; z-index:8; width:148px;
+  font-family:'Caveat',cursive; font-weight:700; font-size:27px; line-height:.95;
+  color:var(--gold); transform:rotate(-5deg); text-align:center;
+}
+
+/* ============================================================
+   02 · ELEVATOR PITCH
+   ============================================================ */
+.s2__copy{ position:absolute; left:72px; top:50px; width:700px; }
+.s2__title{ margin-top:20px; font-size:69px; color:var(--ink); }
+.s2__lead{
+  margin-top:20px; width:620px; font-size:21px; line-height:1.5;
+  color:rgba(12,18,32,.82);
+}
+.s2__lead strong{ color:var(--ink); font-weight:700; }
+
+.s2__stack{ position:absolute; inset:0; pointer-events:none; }
+.s2__back{
+  left:754px; top:74px; width:348px; transform:rotate(-6deg); opacity:.97;
+  box-shadow:8px 10px 0 rgba(12,18,32,.24);
+}
+.s2__back img{ width:348px; }
+.s2__front{
+  left:806px; top:142px; width:398px; padding:10px 10px 14px; transform:rotate(2.4deg);
+  border:1px solid rgba(12,18,32,.08);
+  box-shadow:14px 16px 0 rgba(12,18,32,.92);
+}
+.s2__front img{ width:378px; }
+.s2__disc{ left:1126px; top:38px; width:86px; height:86px; font-size:36px; }
+.s2__hand{
+  position:absolute; left:776px; top:424px; white-space:nowrap;
+  font-family:'Caveat',cursive; font-weight:700; font-size:29px;
+  color:var(--red); transform:rotate(-3deg);
+}
+.s2__cards{ position:absolute; left:72px; right:72px; bottom:58px; display:flex; gap:26px; }
+.card{
+  flex:1; background:var(--paper-hi); border:2.5px solid var(--ink); border-radius:8px;
+  box-shadow:7px 7px 0 var(--ink); padding:18px 20px 18px;
+}
+.card__head{ display:flex; align-items:center; gap:12px; }
+.card__num{
+  display:inline-grid; place-items:center; width:38px; height:28px; flex:none;
+  background:var(--red); color:var(--cream); font-family:'Barlow Condensed',sans-serif;
+  font-weight:800; font-size:16px; letter-spacing:.08em; border-radius:5px;
+}
+.card h3{
+  font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:24px;
+  letter-spacing:.07em; text-transform:uppercase; color:var(--ink); line-height:1;
+}
+.card p{ margin-top:10px; font-size:16.5px; line-height:1.45; color:rgba(12,18,32,.82); }
+
+/* ============================================================
+   03 · THE STORY
+   ============================================================ */
+.s3{
+  background-color:var(--ink);
+  background-image:
+    radial-gradient(760px 580px at 98% 102%, rgba(255,160,30,.22) 0%, transparent 62%),
+    radial-gradient(700px 480px at 0% 0%, #1b2b4a 0%, transparent 62%);
+}
+.s3__copy{ position:absolute; left:72px; top:50px; width:600px; }
+.s3__title{ margin-top:20px; font-size:62px; color:var(--cream); }
+.s3__sub{ margin-top:8px; font-size:36px; line-height:1; color:var(--gold); }
+.s3__p{ margin-top:18px; font-size:19px; line-height:1.5; color:rgba(255,243,220,.82); }
+.s3__p strong{ color:var(--cream); font-weight:700; }
+.s3__quote{
+  margin-top:16px; font-family:'Caveat',cursive; font-weight:700; font-size:29px;
+  color:var(--gold); transform:rotate(-1.6deg); transform-origin:left center;
+}
+.s3__shot1{
+  left:712px; top:84px; padding:9px; transform:rotate(-2.4deg);
+  border:1px solid rgba(255,243,220,.14);
+  box-shadow:18px 20px 0 rgba(0,0,0,.38);
+}
+.s3__shot1 img{ width:468px; }
+.s3__shot2{
+  left:850px; top:394px; padding:9px; transform:rotate(3deg);
+  border:1px solid rgba(255,243,220,.14);
+  box-shadow:16px 18px 0 rgba(0,0,0,.38);
+}
+.s3__shot2 img{ width:330px; }
+.s3__disc{ left:1126px; top:44px; width:84px; height:84px; font-size:35px; }
+.s3__cap{
+  position:absolute; left:712px; top:614px;
+  font-family:'Caveat',cursive; font-weight:600; font-size:27px;
+  color:rgba(255,243,220,.72); transform:rotate(-1.5deg);
+}
+
+/* ============================================================
+   04 · HOW IT WORKS
+   ============================================================ */
+.s4__head{ position:absolute; left:72px; top:44px; width:1140px; }
+.s4__title{ margin-top:16px; font-size:50px; color:var(--ink); }
+.s4__note{
+  position:absolute; right:2px; top:46px; display:flex; align-items:flex-start; gap:6px;
+  font-family:'Caveat',cursive; font-weight:700; font-size:27px; line-height:1;
+  color:var(--red); transform:rotate(-3deg);
+}
+.s4__note svg{ width:36px; height:36px; margin-top:26px; transform:rotate(14deg); }
+.steps{ position:absolute; left:72px; right:72px; top:172px; display:flex; gap:42px; }
+.step{ flex:1; min-width:0; }
+.step__shot{
+  position:relative; background:var(--paper-hi); border:3px solid var(--ink);
+  border-radius:5px; box-shadow:8px 8px 0 var(--ink); padding:7px;
+}
+.step__shot img{ width:100%; height:auto; border-radius:2px; }
+.step__tag{
+  position:absolute; left:-16px; top:-18px; z-index:3; display:grid; place-items:center;
+  width:50px; height:50px; background:var(--red); color:var(--cream);
+  font-family:'Titan One',sans-serif; font-size:22px; border:3px solid var(--ink);
+  border-radius:8px; transform:rotate(-5deg); box-shadow:3px 3px 0 var(--ink);
+}
+.step__title{ margin-top:24px; font-size:26px; color:var(--ink); }
+.step p{ margin-top:9px; font-size:16.5px; line-height:1.45; color:rgba(12,18,32,.82); }
+.s4__bar{
+  position:absolute; left:72px; right:72px; bottom:56px; height:58px;
+  display:flex; align-items:center; gap:18px; padding:0 24px;
+  background:var(--ink); color:var(--cream); border-radius:8px;
+  box-shadow:6px 6px 0 rgba(12,18,32,.2);
+}
+.s4__bar b{
+  font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:16px;
+  letter-spacing:.18em; text-transform:uppercase; color:var(--gold); white-space:nowrap;
+}
+.s4__bar span:last-child{ font-size:16.5px; line-height:1.35; color:rgba(255,243,220,.92); }
+
+/* ============================================================
+   05 · THE BENCHMARK (STORYTELLER)
+   ============================================================ */
+.s5{
+  background-color:var(--ink);
+  background-image:radial-gradient(760px 540px at 50% -8%, #1d2d4c 0%, transparent 64%);
+}
+.s5__head{ position:absolute; left:72px; top:42px; width:1050px; }
+.s5__title{ margin-top:16px; font-size:53px; color:var(--cream); }
+.vs{ position:absolute; left:72px; right:72px; top:194px; display:flex; gap:112px; }
+.vs__card{ flex:1; border-radius:12px; padding:22px 30px 22px; }
+.vs__card--ref{
+  background:#f3e6cb; color:var(--ink); transform:rotate(-.7deg);
+  box-shadow:10px 10px 0 rgba(0,0,0,.3); border:1px solid rgba(12,18,32,.12);
+}
+.vs__card--ours{
+  background:linear-gradient(160deg,#ffd766 0%,#ffb51b 100%); color:var(--ink);
+  transform:rotate(.7deg); box-shadow:12px 12px 0 rgba(0,0,0,.38);
+}
+.vs__top{ display:flex; justify-content:space-between; align-items:center; }
+.vs__label{
+  font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:15.5px;
+  letter-spacing:.2em; text-transform:uppercase; color:var(--red);
+}
+.vs__card--ours .vs__label{ color:var(--ink); }
+.vs__year{
+  font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:15.5px;
+  letter-spacing:.14em; padding:4px 11px 3px; border:2px solid currentColor; border-radius:999px;
+}
+.vs__name{ margin-top:8px; font-size:38px; }
+.vs__by{
+  margin-top:4px; font-family:'Barlow Condensed',sans-serif; font-weight:600;
+  font-size:17px; letter-spacing:.09em; text-transform:uppercase; opacity:.72;
+}
+.vs__desc{ margin-top:10px; font-size:16.5px; line-height:1.42; }
+.vs__list{ list-style:none; margin-top:11px; display:flex; flex-direction:column; gap:5px; }
+.vs__list li{ position:relative; padding-left:22px; font-size:16px; font-weight:600; line-height:1.34; }
+.vs__list li::before{
+  content:""; position:absolute; left:0; top:5px; width:10px; height:10px;
+  border-radius:2px; background:var(--red);
+}
+.vs__card--ours .vs__list li::before{ background:var(--ink); }
+.vs__verdict{ margin-top:13px; display:flex; align-items:center; gap:11px; }
+.vs__strap{
+  display:inline-block; background:var(--ink); color:var(--cream); border-radius:6px;
+  padding:9px 13px 8px; font-family:'Barlow Condensed',sans-serif; font-weight:800;
+  font-size:18px; letter-spacing:.07em; text-transform:uppercase; line-height:1;
+  white-space:nowrap;
+}
+.vs__strap--ours{ color:var(--gold); }
+.vs__quip{
+  font-family:'Caveat',cursive; font-weight:700; font-size:25px; line-height:1;
+  color:var(--ink); opacity:.82; white-space:nowrap;
+}
+.vs__badge{
+  position:absolute; left:50%; top:50%; z-index:4;
+  transform:translate(-50%,-50%) rotate(-8deg);
+  width:86px; height:86px; display:grid; place-items:center;
+  background:var(--red); color:var(--cream); border:4px solid var(--cream);
+  border-radius:50%; font-size:31px; box-shadow:4px 5px 0 rgba(0,0,0,.35);
+}
+.s5__lane{
+  position:absolute; left:72px; right:72px; bottom:46px;
+  display:flex; align-items:flex-start; gap:18px;
+  border-left:4px solid var(--gold); padding-left:18px;
+}
+.s5__lane b{
+  font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:15.5px;
+  letter-spacing:.18em; text-transform:uppercase; color:var(--gold);
+  white-space:nowrap; padding-top:4px;
+}
+.s5__lane p{ font-size:17.5px; line-height:1.45; color:rgba(255,243,220,.88); }
+
+/* ============================================================
+   06 · ART & ANIMATION
+   ============================================================ */
+.s6__copy{ position:absolute; left:72px; top:46px; width:590px; }
+.s6__title{ margin-top:18px; font-size:61px; line-height:.9; color:var(--cream); }
+.s6__lead{ margin-top:22px; font-size:19.5px; line-height:1.5; color:rgba(255,243,220,.88); }
+.s6__lead2{ margin-top:12px; font-size:19.5px; line-height:1.5; color:rgba(255,243,220,.88); }
+.s6__chips{ list-style:none; display:flex; flex-wrap:wrap; gap:9px; margin-top:22px; }
+.s6__chips li{
+  font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:14.5px;
+  letter-spacing:.14em; text-transform:uppercase; line-height:1; padding:8px 13px 7px;
+  border:1.5px solid rgba(255,181,27,.55); border-radius:999px; color:var(--gold-3);
+}
+.s6__sign{
+  margin-top:18px; font-family:'Caveat',cursive; font-weight:700; font-size:29px;
+  color:var(--gold); transform:rotate(-1.4deg); transform-origin:left center;
+}
+.s6__a{
+  left:690px; top:68px; padding:9px; transform:rotate(-2.3deg);
+  border:1px solid rgba(255,243,220,.16);
+  box-shadow:18px 20px 0 rgba(0,0,0,.34);
+}
+.s6__a img{ width:486px; }
+.s6__c{
+  left:660px; top:412px; padding:8px; transform:rotate(-5.5deg);
+  border:1px solid rgba(255,243,220,.16);
+  box-shadow:14px 16px 0 rgba(0,0,0,.34);
+}
+.s6__c img{ width:300px; }
+.s6__b{
+  left:826px; top:368px; padding:9px; transform:rotate(2.6deg); z-index:3;
+  border:1px solid rgba(255,243,220,.16);
+  box-shadow:16px 18px 0 rgba(0,0,0,.34);
+}
+.s6__b img{ width:352px; }
+.s6__stamp{
+  position:absolute; left:1072px; top:26px; z-index:6;
+  width:142px; height:142px; display:grid; place-content:center; justify-items:center;
+  text-align:center; background:var(--red); color:var(--cream); border-radius:50%;
+  border:4px solid var(--cream); box-shadow:7px 9px 0 rgba(0,0,0,.34);
+  transform:rotate(9deg); outline:2px dashed rgba(255,243,220,.75); outline-offset:-13px;
+}
+.stamp__big{ font-family:'Titan One',sans-serif; font-size:38px; line-height:1; }
+.stamp__small{
+  font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:11px;
+  letter-spacing:.13em; margin-top:3px; text-transform:uppercase;
+}
+
+/* ============================================================
+   07 · WHY IT SPREADS
+   ============================================================ */
+.s7__head{ position:absolute; left:72px; top:44px; width:780px; }
+.s7__title{ margin-top:16px; font-size:48px; color:var(--ink); }
+.s7__lead{ margin-top:14px; width:700px; font-size:20px; line-height:1.48; color:rgba(12,18,32,.8); }
+.reasons{ position:absolute; left:72px; top:246px; width:728px; display:flex; flex-direction:column; gap:19px; }
+.reason{ display:flex; gap:16px; align-items:flex-start; }
+.reason__num{
+  flex:0 0 68px; font-size:50px; line-height:.95; padding-top:2px;
+  color:var(--gold); -webkit-text-stroke:2.5px var(--ink);
+}
+.reason h3{
+  font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:24px;
+  letter-spacing:.055em; text-transform:uppercase; color:var(--ink); line-height:1.05;
+}
+.reason p{ margin-top:5px; font-size:16.5px; line-height:1.46; color:rgba(12,18,32,.8); }
+.s7__shot1{
+  left:816px; top:112px; padding:9px; transform:rotate(2.2deg);
+  border:1px solid rgba(12,18,32,.1);
+  box-shadow:12px 14px 0 var(--ink);
+}
+.s7__shot1 img{ width:372px; }
+.s7__shot2{
+  left:792px; top:356px; padding:9px; transform:rotate(-4.2deg); z-index:3;
+  border:1px solid rgba(12,18,32,.1);
+  box-shadow:12px 14px 0 var(--ink);
+}
+.s7__shot2 img{ width:296px; }
+.s7__disc{ left:1128px; top:64px; width:82px; height:82px; font-size:34px; }
+
+/* ============================================================
+   08 · STREAMER-FRIENDLY (CENSOR MODE)
+   ============================================================ */
+.s8{
+  background-color:var(--ink);
+  background-image:
+    radial-gradient(580px 450px at 94% 0%, rgba(230,70,42,.32) 0%, transparent 66%),
+    radial-gradient(760px 560px at 2% -6%, #1d2d4f 0%, transparent 62%);
+}
+.s8__copy{ position:absolute; left:72px; top:44px; width:600px; }
+.s8__title{ margin-top:16px; font-size:60px; line-height:.9; color:var(--cream); }
+.s8__lead{ margin-top:20px; width:590px; font-size:19.5px; line-height:1.5; color:rgba(255,243,220,.88); }
+.s8__lead strong{ color:var(--cream); font-weight:700; }
+.s8__list{ list-style:none; margin-top:20px; display:flex; flex-direction:column; gap:12px; width:592px; }
+.s8__list li{ position:relative; padding-left:26px; font-size:16.5px; line-height:1.46; color:rgba(255,243,220,.82); }
+.s8__list li strong{ color:var(--cream); font-weight:700; }
+.s8__list li::before{
+  content:""; position:absolute; left:2px; top:7px; width:11px; height:11px;
+  border-radius:2px; background:var(--gold); box-shadow:3px 3px 0 rgba(0,0,0,.35);
+}
+.s8__sign{
+  margin-top:18px; font-family:'Caveat',cursive; font-weight:700; font-size:30px;
+  color:var(--gold); transform:rotate(-1.5deg); transform-origin:left center;
+}
+.s8__badges{
+  position:absolute; left:652px; top:122px; z-index:5; display:flex; gap:9px;
+  transform:rotate(-2.2deg);
+}
+.s8__live, .s8__chip{
+  display:inline-flex; align-items:center; gap:8px; line-height:1; border-radius:6px;
+  font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:16px;
+  letter-spacing:.15em; text-transform:uppercase; padding:8px 13px 7px;
+  border:2px solid var(--cream); box-shadow:3px 3px 0 rgba(0,0,0,.4);
+}
+.s8__live{ background:var(--red); color:var(--cream); }
+.s8__live i{ width:9px; height:9px; border-radius:50%; background:var(--cream); }
+.s8__chip{ background:var(--gold); color:var(--ink); }
+.s8__shot{
+  left:668px; top:166px; padding:10px; background:#ffffff;
+  transform:rotate(2deg); border:1px solid rgba(12,18,32,.2);
+  box-shadow:16px 18px 0 rgba(0,0,0,.38);
+}
+.s8__shot img{ width:508px; height:auto; border-radius:2px; }
+.s8__mosaic{
+  position:absolute; left:650px; top:452px; z-index:6;
+  display:grid; grid-template-columns:repeat(6, 17px); grid-auto-rows:17px;
+  border:4px solid var(--cream); border-radius:3px; overflow:hidden;
+  transform:rotate(-7deg); box-shadow:6px 7px 0 rgba(0,0,0,.38);
+}
+.s8__mosaic i{ display:block; }
+.s8__mosaic i:nth-child(1){ background:#f3cba6; } .s8__mosaic i:nth-child(2){ background:#e7b089; }
+.s8__mosaic i:nth-child(3){ background:#efc29b; } .s8__mosaic i:nth-child(4){ background:#d99a72; }
+.s8__mosaic i:nth-child(5){ background:#f0c49e; } .s8__mosaic i:nth-child(6){ background:#e2a67d; }
+.s8__mosaic i:nth-child(7){ background:#e8b38c; } .s8__mosaic i:nth-child(8){ background:#d7986f; }
+.s8__mosaic i:nth-child(9){ background:#f1c6a2; } .s8__mosaic i:nth-child(10){ background:#eab891; }
+.s8__mosaic i:nth-child(11){ background:#cd8c64; } .s8__mosaic i:nth-child(12){ background:#e6ae86; }
+.s8__mosaic i:nth-child(13){ background:#e3a982; } .s8__mosaic i:nth-child(14){ background:#f2c9a4; }
+.s8__mosaic i:nth-child(15){ background:#dc9e77; } .s8__mosaic i:nth-child(16){ background:#c98660; }
+.s8__mosaic i:nth-child(17){ background:#eab690; } .s8__mosaic i:nth-child(18){ background:#f0c29d; }
+.s8__mosaic i:nth-child(19){ background:#d4926a; } .s8__mosaic i:nth-child(20){ background:#e9b68f; }
+.s8__mosaic i:nth-child(21){ background:#c98460; } .s8__mosaic i:nth-child(22){ background:#e1a47d; }
+.s8__mosaic i:nth-child(23){ background:#f0c6a1; } .s8__mosaic i:nth-child(24){ background:#d89870; }
+.s8__cap{
+  position:absolute; left:676px; top:546px;
+  font-family:'Caveat',cursive; font-weight:700; font-size:29px;
+  color:rgba(255,243,220,.86); transform:rotate(-1.4deg);
+}
+
+/* ============================================================
+   09 · THE STUDIO
+   ============================================================ */
+.s9__head{ position:absolute; left:72px; top:42px; width:1140px; }
+.s9__title{ margin-top:16px; font-size:52px; color:var(--ink); }
+.s9__lead{ margin-top:12px; width:1030px; font-size:19.5px; line-height:1.46; color:rgba(12,18,32,.8); }
+.shelf{ position:absolute; left:72px; right:72px; top:242px; display:flex; gap:25px; }
+.shelf__item{ position:relative; width:168px; }
+.shelf__cover{
+  border:2.5px solid var(--ink); border-radius:5px; overflow:hidden;
+  box-shadow:6px 6px 0 var(--ink); background:var(--ink);
+}
+.shelf__cover img{ width:100%; height:auto; aspect-ratio:2/3; object-fit:cover; }
+.shelf__name{
+  margin-top:13px; font-family:'Barlow Condensed',sans-serif; font-weight:700;
+  font-size:16.5px; line-height:1.08; letter-spacing:.04em; text-transform:uppercase;
+  color:var(--ink); min-height:36px;
+}
+.shelf__year{
+  margin-top:4px; font-family:'Barlow Condensed',sans-serif; font-weight:600;
+  font-size:14.5px; letter-spacing:.14em; color:rgba(12,18,32,.55);
+}
+.shelf__item--new .shelf__cover{
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px var(--ink), 7px 7px 0 3px var(--ink);
+  transform:translateY(-6px) rotate(1.5deg);
+}
+.shelf__flag{
+  position:absolute; right:-12px; top:-14px; z-index:3;
+  background:var(--red); color:var(--cream); border:2px solid var(--ink);
+  font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:13.5px;
+  letter-spacing:.11em; text-transform:uppercase; line-height:1;
+  padding:5px 9px 4px; border-radius:4px; transform:rotate(5deg);
+  box-shadow:2px 2px 0 var(--ink); white-space:nowrap;
+}
+.shelf__item--new .shelf__name{ color:var(--red); }
+.s9__bar{
+  position:absolute; left:72px; right:72px; bottom:50px;
+  display:flex; align-items:center; gap:20px; padding:12px 24px;
+  background:var(--ink); color:var(--cream); border-radius:8px;
+}
+.s9__bar b{
+  font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:16px;
+  letter-spacing:.16em; text-transform:uppercase; color:var(--gold);
+  white-space:nowrap; line-height:1.15;
+}
+.s9__bar p{ font-size:16.5px; line-height:1.4; color:rgba(255,243,220,.92); }
+.s9__bar em{ font-style:normal; color:var(--cream); font-weight:600; }
+
+/* ============================================================
+   10 · WHERE WE ARE
+   ============================================================ */
+.s10{
+  background-color:var(--ink);
+  background-image:radial-gradient(760px 580px at 86% -6%, #1d2d4e 0%, transparent 62%);
+}
+.s10__left{ position:absolute; left:72px; top:46px; width:570px; }
+.s10__title{ margin-top:18px; font-size:54px; color:var(--cream); }
+.track{ margin-top:24px; display:flex; flex-direction:column; gap:18px; }
+.track__tag{
+  display:inline-block; font-family:'Barlow Condensed',sans-serif; font-weight:800;
+  font-size:15.5px; letter-spacing:.16em; text-transform:uppercase; line-height:1;
+  padding:6px 13px 5px; border-radius:999px;
+}
+.track__tag--now{ background:var(--gold); color:var(--ink); }
+.track__tag--next{ background:var(--cream); color:var(--ink); }
+.track ul{ list-style:none; margin-top:10px; display:flex; flex-direction:column; gap:7px; }
+.track li{
+  position:relative; padding-left:20px; font-size:17.5px; line-height:1.42;
+  color:rgba(255,243,220,.84);
+}
+.track li::before{
+  content:""; position:absolute; left:2px; top:9px; width:8px; height:8px;
+  border-radius:50%; background:var(--gold);
+}
+.track li strong{ color:var(--cream); font-weight:700; }
+.tiles{ position:absolute; left:682px; top:88px; width:526px; display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+.tile{
+  height:212px; background:#141d33; border:1.5px solid rgba(255,243,220,.14);
+  border-radius:12px; padding:22px 22px 20px; display:flex; flex-direction:column;
+  justify-content:space-between; box-shadow:8px 10px 0 rgba(0,0,0,.28);
+}
+.tile__num{ font-size:60px; color:var(--gold); line-height:.9; }
+.tile__label{
+  font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:16px;
+  letter-spacing:.12em; text-transform:uppercase; line-height:1.3; color:rgba(255,243,220,.82);
+}
+.tile--gold{ background:linear-gradient(155deg,#ffd968 0%,#ffb51b 100%); border-color:transparent; }
+.tile--gold .tile__num{ color:var(--ink); }
+.tile--gold .tile__label{ color:rgba(12,18,32,.85); }
+.s10__note{
+  position:absolute; left:684px; top:560px;
+  font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:14.5px;
+  letter-spacing:.14em; text-transform:uppercase; color:rgba(255,243,220,.42);
+}
+.s10__demo{
+  display:inline-flex; align-items:center; gap:11px; margin-top:26px;
+  padding:11px 18px 10px; border:1.5px solid rgba(255,181,27,.55); border-radius:999px;
+  font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:17px;
+  letter-spacing:.12em; text-transform:uppercase; line-height:1; color:var(--cream);
+}
+.s10__demo-dot{
+  width:9px; height:9px; border-radius:50%; background:var(--gold); flex:none;
+  box-shadow:0 0 0 4px rgba(255,181,27,.2);
+}
+
+/* ============================================================
+   11 · THE ASK
+   ============================================================ */
+.s11__head{ position:absolute; left:72px; top:44px; width:1050px; }
+.s11__title{ margin-top:16px; font-size:70px; line-height:.92; color:var(--cream); }
+.s11__title span{ color:var(--ink); }
+.s11__stamp{
+  position:absolute; right:88px; top:52px; width:178px; height:178px; z-index:3;
+  display:grid; place-content:center; justify-items:center; text-align:center;
+  color:var(--cream); border:3px solid rgba(255,243,220,.9); border-radius:50%;
+  transform:rotate(9deg);
+}
+.s11__stamp::before{
+  content:""; position:absolute; inset:7px; border-radius:50%;
+  border:1.5px dashed rgba(255,243,220,.6);
+}
+.s11__stamp b{ font-family:'Titan One',sans-serif; font-weight:400; font-size:46px; line-height:.9; letter-spacing:.01em; }
+.s11__stamp span{
+  margin-top:5px; font-family:'Barlow Condensed',sans-serif; font-weight:800;
+  font-size:13.5px; letter-spacing:.17em; text-transform:uppercase; line-height:1.15;
+}
+.s11__lead{ margin-top:16px; width:830px; font-size:20px; line-height:1.48; color:rgba(255,243,220,.96); }
+.s11__lead strong{
+  color:var(--ink); font-weight:700; background:var(--cream);
+  padding:1px 7px 2px; border-radius:4px; white-space:nowrap;
+}
+.needs{ position:absolute; left:72px; right:72px; top:326px; display:flex; gap:20px; }
+.need{
+  flex:1; background:var(--cream); color:var(--ink); border:3px solid var(--ink);
+  border-radius:9px; box-shadow:8px 8px 0 var(--ink); padding:18px 20px 18px;
+}
+.need__num{ font-size:34px; line-height:1; color:var(--red); }
+.need h3{
+  margin-top:8px; font-family:'Barlow Condensed',sans-serif; font-weight:800;
+  font-size:21px; letter-spacing:.06em; text-transform:uppercase; line-height:1.05;
+  min-height:44px;
+}
+.need p{ margin-top:9px; font-size:15.5px; line-height:1.42; color:rgba(12,18,32,.82); }
+.s11__sign{
+  position:absolute; left:72px; right:72px; top:596px; height:54px;
+  background:var(--ink); color:var(--cream); border-radius:8px;
+  display:flex; align-items:center; justify-content:center; gap:18px;
+}
+.s11__sign p{
+  font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:21px;
+  letter-spacing:.12em; text-transform:uppercase; line-height:1;
+}
+.s11__sign span{ color:var(--gold); font-size:19px; line-height:1; }
+
+/* ============================================================
+   12 · CONTACT
+   ============================================================ */
+.s12{ background:var(--ink); }
+.s12__bg{
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; object-position:50% 42%;
+}
+.s12__shade{
+  position:absolute; inset:0;
+  background:
+    radial-gradient(640px 560px at 24% 46%, rgba(8,12,22,.94) 0%, rgba(8,12,22,.6) 58%, transparent 100%),
+    linear-gradient(90deg, rgba(8,12,22,.992) 0%, rgba(8,12,22,.985) 34%, rgba(8,12,22,.92) 48%, rgba(8,12,22,.58) 64%, rgba(8,12,22,.08) 94%),
+    linear-gradient(180deg, rgba(8,12,22,.6) 0%, transparent 16%, transparent 72%, rgba(8,12,22,.92) 100%);
+}
+.s12__copy{ position:absolute; left:72px; top:48px; width:700px; z-index:4; }
+.s12__title{ margin-top:18px; font-size:68px; line-height:.92; color:var(--cream); }
+.s12__lead{ margin-top:16px; width:560px; font-size:20px; line-height:1.48; color:rgba(255,243,220,.86); }
+.contacts{ margin-top:24px; display:flex; flex-direction:column; gap:12px; }
+.contacts dt{
+  font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:14px;
+  letter-spacing:.2em; text-transform:uppercase; color:var(--gold); line-height:1;
+}
+.contacts dd{
+  margin-top:3px; font-size:19px; font-weight:600; color:var(--cream);
+  letter-spacing:.005em; line-height:1.25;
+}
+.contacts a{ color:inherit; text-decoration:none; }
+.s12__qr{
+  position:absolute; right:72px; bottom:66px; z-index:5; text-align:center;
+  background:var(--cream); padding:11px 11px 9px; border-radius:6px;
+  transform:rotate(2.4deg); border:1px solid rgba(12,18,32,.15);
+  box-shadow:10px 12px 0 rgba(0,0,0,.45);
+}
+.s12__qr img{ width:124px; height:124px; border-radius:3px; }
+.s12__qr span{
+  display:block; margin-top:6px; font-family:'Barlow Condensed',sans-serif;
+  font-weight:800; font-size:14px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--ink); line-height:1;
+}
+.s12__disc{ left:1146px; top:40px; width:82px; height:82px; font-size:34px; z-index:6; }
+.foot--legal{ opacity:.78; }
+.foot--legal span:nth-child(2){ letter-spacing:.12em; }
+
+/* ============================================================
+   PRINT → PDF
+   ============================================================ */
+@page{ size:1280px 720px; margin:0; }
+@media print{
+  html, body{ background:#fff; }
+  .deck{ display:block; padding:0; }
+  .slide{
+    margin:0; box-shadow:none;
+    page-break-after:always; break-after:page;
+    page-break-inside:avoid; break-inside:avoid;
+  }
+  .slide:last-child{ page-break-after:auto; break-after:auto; }
+}
+</style>
+</head>
+<body>
+<div class="deck">
+
+<!-- ============================================================
+     01 · COVER
+     ============================================================ -->
+<section class="slide s1" id="s1">
+  <div class="s1__dots"></div>
+
+  <header class="s1__top">
+    <div class="brand">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40"><path d="M12.5 10.5V29.5M13 20.5C17.5 18 21 14.5 24 10.5M13.5 20C18 22.2 22 25.8 25.5 29.5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29.6" cy="10.6" r="2.1" fill="currentColor"/></svg>
+      </span>
+      <span>Ktulhu Solutions</span>
+      <span class="brand__sep"></span>
+      <span class="brand__meta">Pitch deck · 2026</span>
+    </div>
+  </header>
+
+  <div class="s1__copy">
+    <p class="eyebrow">An 18+ narrative puzzle game</p>
+    <h1 class="cover-logo" aria-label="Striporama">
+      <span class="cover-logo__line">STRI</span>
+      <span class="cover-logo__line">PORAMA</span>
+    </h1>
+    <p class="s1__tagline">Storyteller, <span>only raunchier.</span></p>
+    <p class="s1__lead">Cast actors. Build scenes. Direct the dumbest, dirtiest movie scripts ever shot at the Nude York Film Academy.</p>
+    <ul class="s1__chips">
+      <li>Steam · PC · 2027</li>
+      <li>Demo out now</li>
+      <li>Hand-drawn · No AI</li>
+    </ul>
+  </div>
+
+  <div class="pf s1__poster">
+    <img src="assets/cover.png" width="600" height="900" alt="StripoRama cover art">
+  </div>
+  <div class="disc s1__disc"><span>18+</span></div>
+
+  <div class="s1__note">no AI.<br>pinky promise.</div>
+</section>
+
+<!-- ============================================================
+     02 · ELEVATOR PITCH
+     ============================================================ -->
+<section class="slide slide--light" id="s2">
+  <div class="s2__copy">
+    <p class="eyebrow"><b>01</b> The elevator pitch</p>
+    <h2 class="display s2__title">Storyteller,<br>only <span class="c-red">raunchier.</span></h2>
+    <p class="s2__lead">A raunchy narrative puzzle game where players cast actors, build scenes, and direct the dumbest, dirtiest movie scripts ever shot at the <strong>Nude York Film Academy</strong>.</p>
+  </div>
+
+  <div class="s2__stack" aria-hidden="true">
+    <div class="pf s2__back"><img src="assets/ui-potion.jpg" alt=""></div>
+    <div class="pf s2__front">
+      <img src="assets/ui-solved.jpg" alt="">
+      <span class="tape tape--tl"></span>
+      <span class="tape tape--tr"></span>
+    </div>
+    <div class="disc s2__disc"><span>18+</span></div>
+    <p class="s2__hand">same board. infinite wrong answers.</p>
+  </div>
+
+  <div class="s2__cards">
+    <article class="card">
+      <div class="card__head"><span class="card__num">01</span><h3>The mechanic</h3></div>
+      <p>Arrange actors, props, and sets into storyboard panels to tell a story — the “aha!” loop fans of Storyteller already love.</p>
+    </article>
+    <article class="card">
+      <div class="card__head"><span class="card__num">02</span><h3>The twist</h3></div>
+      <p>It’s 18+ comedy. Movie parodies, filthy prompts, and actors who flirt, strip, and improvise depending on who’s in the panel with them.</p>
+    </article>
+    <article class="card">
+      <div class="card__head"><span class="card__num">03</span><h3>The craft</h3></div>
+      <p>Hand-drawn and animated by a human artist. No AI, no synthetic shortcuts — just a lot of ink, sweat, and terrible taste.</p>
+    </article>
+  </div>
+
+  <footer class="foot"><span>StripoRama · Pitch Deck</span><span>Ktulhu Solutions · 18+</span><span>02 / 12</span></footer>
+</section>
+
+<!-- ============================================================
+     03 · THE STORY
+     ============================================================ -->
+<section class="slide slide--dark s3" id="s3">
+  <div class="s3__copy">
+    <p class="eyebrow"><b>02</b> The story</p>
+    <h2 class="display s3__title">Jerry Wanker<br>is back.</h2>
+    <p class="display s3__sub">He’s going to Hollywood.<br><span>(Sort of.)</span></p>
+    <p class="s3__p">After his last unforgettable adventure, Jerry decided to chase his ultimate dream: becoming a big-shot movie director. Armed with passion and a highly questionable portfolio, he marched confidently into the admissions building — <strong>and walked through the wrong door.</strong></p>
+    <p class="s3__p">Now he’s sitting the entrance exam at the infamous <strong>Nude York Film Academy</strong>. To earn his acceptance letter, he has to prove he has the chops to write and direct the spiciest, funniest adult scripts in the industry.</p>
+    <p class="s3__quote">“Where humor meets sex — and sometimes meets logic.”</p>
+  </div>
+
+  <div class="pf s3__shot1">
+    <img src="assets/story-studio.jpg" alt="Hand-drawn scene: Jerry films a chaotic B-movie scene in a studio">
+    <span class="tape tape--tl"></span>
+  </div>
+  <div class="pf s3__shot2">
+    <img src="assets/scene-awards.jpg" alt="">
+  </div>
+  <div class="disc s3__disc"><span>18+</span></div>
+  <p class="s3__cap">Meanwhile, at Nude York Film Academy…</p>
+
+  <footer class="foot"><span>StripoRama · Pitch Deck</span><span>Ktulhu Solutions · 18+</span><span>03 / 12</span></footer>
+</section>
+
+<!-- ============================================================
+     04 · HOW IT WORKS
+     ============================================================ -->
+<section class="slide slide--light" id="s4">
+  <div class="s4__head">
+    <p class="eyebrow"><b>03</b> How it works</p>
+    <h2 class="display s4__title">Three steps to a masterpiece.</h2>
+    <p class="s4__note">(or a glorious disaster!)
+      <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6c6 12 14 20 26 24"/><path d="M26 31l8-1-2-8"/></svg>
+    </p>
+  </div>
+
+  <div class="steps">
+    <article class="step">
+      <div class="step__shot">
+        <img src="assets/step1.jpg" alt="StripoRama storyboard with the title “Antonio finds a soulmate” and the first panel placed">
+        <span class="step__tag">01</span>
+      </div>
+      <h3 class="display step__title">Get the prompt</h3>
+      <p>Every exam hands you a storyboard and a cheeky movie title to bring to life — like “Antonio finds a soulmate.” or “Only Randy drinks the potion.”</p>
+    </article>
+    <article class="step">
+      <div class="step__shot">
+        <img src="assets/step2.jpg" alt="StripoRama storyboard with two panels filled in">
+        <span class="step__tag">02</span>
+      </div>
+      <h3 class="display step__title">Cast it &amp; stage it</h3>
+      <p>Drag characters, sets, and props into the panels. Who’s in the scene? Where are they? And what happened one panel earlier?</p>
+    </article>
+    <article class="step">
+      <div class="step__shot">
+        <img src="assets/step3.jpg" alt="Completed StripoRama storyboard: Antonio finds a soulmate in three panels">
+        <span class="step__tag">03</span>
+      </div>
+      <h3 class="display step__title">Yell “Action!”</h3>
+      <p>Actors react to who they’re with, where they are, and what came before — flirting, fighting, stripping, improvising. Nail the title to pass.</p>
+    </article>
+  </div>
+
+  <div class="s4__bar">
+    <b>Sandbox bonus</b>
+    <span>Half the fun is getting it wrong — blooper reels turn every absurd setup into a shareable moment.</span>
+  </div>
+
+  <footer class="foot"><span>StripoRama · Pitch Deck</span><span>Ktulhu Solutions · 18+</span><span>04 / 12</span></footer>
+</section>
+
+<!-- ============================================================
+     05 · THE BENCHMARK
+     ============================================================ -->
+<section class="slide slide--dark s5" id="s5">
+  <div class="s5__head">
+    <p class="eyebrow"><b>04</b> The benchmark</p>
+    <h2 class="display s5__title">A proven mechanic.<br><span class="c-gold">An unclaimed lane.</span></h2>
+  </div>
+
+  <div class="vs">
+    <article class="vs__card vs__card--ref">
+      <div class="vs__top"><span class="vs__label">The benchmark</span><span class="vs__year">2023</span></div>
+      <h3 class="display vs__name">Storyteller</h3>
+      <p class="vs__by">Daniel Benmergui · Annapurna Interactive</p>
+      <p class="vs__desc">The acclaimed narrative puzzle where you drag characters and props into comic panels to complete a story.</p>
+      <ul class="vs__list">
+        <li>Panel-by-panel story logic</li>
+        <li>Cozy, fairy-tale tone</li>
+        <li>All-ages audience</li>
+      </ul>
+      <div class="vs__verdict">
+        <span class="vs__strap">Every story is about death.</span>
+        <span class="vs__quip">(spoilers!)</span>
+      </div>
+    </article>
+
+    <div class="vs__badge display">VS</div>
+
+    <article class="vs__card vs__card--ours">
+      <div class="vs__top"><span class="vs__label">The new kid</span><span class="vs__year">2027</span></div>
+      <h3 class="display vs__name">Striporama</h3>
+      <p class="vs__by">Ktulhu Solutions</p>
+      <p class="vs__desc">The same panel-puzzle “aha!”, cranked into 18+ comedy: cinematic sets, filthy prompts, movie parodies, and actors who actually react.</p>
+      <ul class="vs__list">
+        <li>Arranger’s high + filthy punchlines</li>
+        <li>Hand-drawn, hand-animated cast of tropes</li>
+        <li>Built for creators, clips &amp; word-of-mouth</li>
+      </ul>
+      <div class="vs__verdict">
+        <span class="vs__strap vs__strap--ours">Every story is about life.</span>
+        <span class="vs__quip">(wink, wink.)</span>
+      </div>
+    </article>
+  </div>
+
+  <div class="s5__lane">
+    <b>The lane</b>
+    <p>Narrative-puzzle fans already know the mechanic. Adult-comedy players rarely get one this polished. StripoRama sits right where the two audiences overlap.</p>
+  </div>
+
+  <footer class="foot"><span>StripoRama · Pitch Deck</span><span>Ktulhu Solutions · 18+</span><span>05 / 12</span></footer>
+</section>
+
+<!-- ============================================================
+     06 · ART & ANIMATION
+     ============================================================ -->
+<section class="slide slide--forest" id="s6">
+  <div class="s6__copy">
+    <p class="eyebrow"><b>05</b> Art &amp; animation</p>
+    <h2 class="display s6__title">Hand-drawn.<br>Hand-animated.<br><span class="c-gold">Zero AI.</span></h2>
+    <p class="s6__lead">Every character, background, prop, and reaction is drawn and animated by a human artist. No generative AI. No algorithmically assembled lookalikes.</p>
+    <p class="s6__lead2">In a market full of synthetic same-same, StripoRama looks like nothing else on the store page.</p>
+    <ul class="s6__chips">
+      <li>Human illustration</li>
+      <li>Human animation</li>
+      <li>No generative AI</li>
+    </ul>
+    <p class="s6__sign">Every line drawn by a real — slightly disturbed — human.</p>
+  </div>
+
+  <div class="pf s6__a">
+    <img src="assets/art-breach.jpg" alt="Hand-drawn scene: a man crashes through a kitchen wall">
+    <span class="tape tape--tl"></span>
+  </div>
+  <div class="pf s6__c">
+    <img src="assets/art-cops.jpg" alt="Hand-drawn scene: two cops and a masked thief">
+  </div>
+  <div class="pf s6__b">
+    <img src="assets/scene-classroom.jpg" alt="Hand-drawn scene: a classroom full of shocked students">
+  </div>
+  <div class="s6__stamp">
+    <span class="stamp__big">NO AI</span>
+    <span class="stamp__small">100% human-made</span>
+  </div>
+
+  <footer class="foot"><span>StripoRama · Pitch Deck</span><span>Ktulhu Solutions · 18+</span><span>06 / 12</span></footer>
+</section>
+
+<!-- ============================================================
+     07 · WHY IT SPREADS
+     ============================================================ -->
+<section class="slide slide--light" id="s7">
+  <div class="s7__head">
+    <p class="eyebrow"><b>06</b> Why it spreads</p>
+    <h2 class="display s7__title">Built for the group chat.</h2>
+    <p class="s7__lead">StripoRama is a comedy engine: quick to learn, endlessly rewatchable, and packed with moments players want to share.</p>
+  </div>
+
+  <div class="reasons">
+    <article class="reason">
+      <span class="reason__num display">01</span>
+      <div>
+        <h3>Every wrong answer is content.</h3>
+        <p>The funniest scripts are usually the broken ones. Blooper-level chaos gives players something to screenshot, clip, and send to the group chat.</p>
+      </div>
+    </article>
+    <article class="reason">
+      <span class="reason__num display">02</span>
+      <div>
+        <h3>A cast of instantly recognizable tropes.</h3>
+        <p>Cops &amp; robbers. Magic-school parodies. Jungle explorers. Beach comedies. Everyone gets the reference — and immediately wants to see it ruined.</p>
+      </div>
+    </article>
+    <article class="reason">
+      <span class="reason__num display">03</span>
+      <div>
+        <h3>Easy to play. Made to show off.</h3>
+        <p>Drag, drop, watch. Mouse-only, no timed inputs, play at your own pace — a low barrier for players and for creators making 18+ reaction and let’s-play content.</p>
+      </div>
+    </article>
+  </div>
+
+  <div class="pf s7__shot1">
+    <img src="assets/levels-reel3.jpg" alt="StripoRama level select — Reel 3: Twists In The Script — with a wall of movie-trope polaroids">
+  </div>
+  <div class="pf s7__shot2">
+    <img src="assets/goldfish.jpg" alt="Hand-drawn scene: a woman points at an old fisherman holding a goldfish">
+  </div>
+  <div class="disc s7__disc"><span>18+</span></div>
+
+  <footer class="foot"><span>StripoRama · Pitch Deck</span><span>Ktulhu Solutions · 18+</span><span>07 / 12</span></footer>
+</section>
+
+<!-- ============================================================
+     08 · STREAMER-FRIENDLY (CENSOR MODE)
+     ============================================================ -->
+<section class="slide slide--dark s8" id="s8">
+  <div class="s8__copy">
+    <p class="eyebrow"><b>07</b> Streamer-friendly</p>
+    <h2 class="display s8__title">Stream-safe.<br><span class="c-gold">Still unhinged.</span></h2>
+    <p class="s8__lead">StripoRama ships with a built-in <strong>censor mode</strong>: one toggle covers the naughty bits in classic pixel mosaics — and leaves every joke, flirt, and bad decision fully intact.</p>
+    <ul class="s8__list">
+      <li><strong>One toggle.</strong> Built into the options menu — flip it on and every nude scene gets the classic pixel mosaic.</li>
+      <li><strong>Jokes stay uncut.</strong> The mosaic hides the skin, not the comedy: flirting, punchlines, and blooper-worthy improvising keep rolling.</li>
+      <li><strong>Made for going live.</strong> Streamer-friendly by design: a version you can put on stream, clip, and share — no blur marathon in OBS.</li>
+    </ul>
+    <p class="s8__sign">same chaos. pixelated.</p>
+  </div>
+
+  <div class="s8__badges" aria-hidden="true">
+    <span class="s8__live"><i></i>Live</span>
+    <span class="s8__chip">Censor mode: on</span>
+  </div>
+  <div class="pf s8__shot">
+    <img src="assets/censor-mode.jpg" width="1090" height="641" alt="StripoRama with censor mode on: nudity is covered by pixel mosaics">
+  </div>
+  <div class="s8__mosaic" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i><i></i>
+    <i></i><i></i><i></i><i></i><i></i><i></i>
+    <i></i><i></i><i></i><i></i><i></i><i></i>
+    <i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+  <p class="s8__cap">the jokes stay. the pixels do the work.</p>
+
+  <footer class="foot"><span>StripoRama · Pitch Deck</span><span>Ktulhu Solutions · 18+</span><span>08 / 12</span></footer>
+</section>
+
+<!-- ============================================================
+     09 · THE STUDIO
+     ============================================================ -->
+<section class="slide slide--light" id="s9">
+  <div class="s9__head">
+    <p class="eyebrow"><b>08</b> The studio</p>
+    <h2 class="display s9__title">10+ years in. A returning hero.</h2>
+    <p class="s9__lead">Ktulhu Solutions has spent 10+ years in the industry making unapologetically adult indie games. StripoRama joins a deep catalogue — here are the highlights, in release order.</p>
+  </div>
+
+  <div class="shelf">
+    <div class="shelf__item">
+      <div class="shelf__cover"><img src="assets/catalog-metropolis.jpg" alt="Metropolis: Lux Obscura cover"></div>
+      <p class="shelf__name">Metropolis: Lux Obscura</p>
+      <p class="shelf__year">2017</p>
+    </div>
+    <div class="shelf__item">
+      <div class="shelf__cover"><img src="assets/catalog-perky.jpg" alt="Perky Little Things cover"></div>
+      <p class="shelf__name">Perky Little Things</p>
+      <p class="shelf__year">2020</p>
+    </div>
+    <div class="shelf__item">
+      <div class="shelf__cover"><img src="assets/catalog-wanker.jpg" alt="Jerry Wanker and the Quest to get Laid cover"></div>
+      <p class="shelf__name">Jerry Wanker and the Quest to get Laid</p>
+      <p class="shelf__year">2023</p>
+    </div>
+    <div class="shelf__item">
+      <div class="shelf__cover"><img src="assets/catalog-wanton.jpg" alt="The Allure of Wanton Cove cover"></div>
+      <p class="shelf__name">The Allure of Wanton Cove</p>
+      <p class="shelf__year">2024</p>
+    </div>
+    <div class="shelf__item">
+      <div class="shelf__cover"><img src="assets/catalog-wildweekend.jpg" alt="Wild Weekend cover"></div>
+      <p class="shelf__name">Wild Weekend</p>
+      <p class="shelf__year">2026</p>
+    </div>
+    <div class="shelf__item shelf__item--new">
+      <span class="shelf__flag">Coming 2027</span>
+      <div class="shelf__cover"><img src="assets/cover.png" alt="StripoRama cover"></div>
+      <p class="shelf__name">StripoRama</p>
+      <p class="shelf__year">2027 · In production</p>
+    </div>
+  </div>
+
+  <div class="s9__bar">
+    <b>Jerry Wanker returns</b>
+    <p>Star of our 2023 point-and-click comedy <em>Jerry Wanker and the Quest to get Laid</em> steps back in front of the camera. Same universe, same fans, same terrible ideas.</p>
+  </div>
+
+  <footer class="foot"><span>StripoRama · Pitch Deck</span><span>Ktulhu Solutions · 18+</span><span>09 / 12</span></footer>
+</section>
+
+<!-- ============================================================
+     10 · WHERE WE ARE
+     ============================================================ -->
+<section class="slide slide--dark" id="s10">
+  <div class="s10__left">
+    <p class="eyebrow"><b>09</b> Where we are</p>
+    <h2 class="display s10__title">Ready for 2027.<br><span class="c-gold">Here’s the proof.</span></h2>
+
+    <div class="track">
+      <div>
+        <span class="track__tag track__tag--now">Now</span>
+        <ul>
+          <li><strong>Playable browser demo (v0.3)</strong> — live now, no install required</li>
+          <li><strong>Steam page live</strong> — wishlists open; 13 screenshots + trailer</li>
+          <li><strong>Key art, logo &amp; storyboard UI</strong> — the full look is in place</li>
+        </ul>
+      </div>
+      <div>
+        <span class="track__tag track__tag--next">2027</span>
+        <ul>
+          <li><strong>Steam launch window</strong> — full release planned for 2027</li>
+          <li><strong>Launch push</strong> — launch trailer, store beats, creator previews</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="s10__demo">
+      <span class="s10__demo-dot"></span>
+      Play the demo · striporama.games-09b.workers.dev
+    </p>
+  </div>
+
+  <div class="tiles">
+    <div class="tile tile--gold"><span class="tile__num display">2027</span><span class="tile__label">Steam launch window</span></div>
+    <div class="tile"><span class="tile__num display">v0.3</span><span class="tile__label">Playable browser demo, live now</span></div>
+    <div class="tile"><span class="tile__num display">13</span><span class="tile__label">Store screenshots + gameplay trailer on Steam</span></div>
+    <div class="tile"><span class="tile__num display">10+</span><span class="tile__label">Years in the industry</span></div>
+  </div>
+  <p class="s10__note">Status as of December 2026</p>
+
+  <footer class="foot"><span>StripoRama · Pitch Deck</span><span>Ktulhu Solutions · 18+</span><span>10 / 12</span></footer>
+</section>
+
+<!-- ============================================================
+     11 · THE ASK
+     ============================================================ -->
+<section class="slide slide--red" id="s11">
+  <div class="s11__head">
+    <p class="eyebrow"><b>10</b> The ask</p>
+    <h2 class="display s11__title">No money needed.<br><span>Just a megaphone.</span></h2>
+    <p class="s11__lead">StripoRama is funded and in production. We’re not asking for investment — we’re asking for <strong>marketing firepower</strong> to put it in front of the right players.</p>
+  </div>
+
+  <div class="s11__stamp" aria-hidden="true">
+    <b>ZERO</b>
+    <span>Funding asked</span>
+  </div>
+
+  <div class="needs">
+    <article class="need">
+      <span class="need__num display">01</span>
+      <h3>Storefront featuring</h3>
+      <p>Visibility and placement around launch on storefronts, platform channels, and curated collections.</p>
+    </article>
+    <article class="need">
+      <span class="need__num display">02</span>
+      <h3>Launch campaign</h3>
+      <p>A coordinated launch moment: store beats, trailer push, and seasonal sale support.</p>
+    </article>
+    <article class="need">
+      <span class="need__num display">03</span>
+      <h3>Creator &amp; press outreach</h3>
+      <p>Put the demo in front of creators, streamers, and press who cover adult indies and comedy puzzlers.</p>
+    </article>
+    <article class="need">
+      <span class="need__num display">04</span>
+      <h3>Co-marketing</h3>
+      <p>Cross-promotion, bundles, and newsletter or community amplification to your audience.</p>
+    </article>
+  </div>
+
+  <div class="s11__sign">
+    <span>✦</span>
+    <p>You bring the megaphone. We’ll bring the movies.</p>
+    <span>✦</span>
+  </div>
+
+  <footer class="foot"><span>StripoRama · Pitch Deck</span><span>Ktulhu Solutions · 18+</span><span>11 / 12</span></footer>
+</section>
+
+<!-- ============================================================
+     12 · CONTACT
+     ============================================================ -->
+<section class="slide slide--dark s12" id="s12">
+  <img class="s12__bg" src="assets/keyart.png" alt="">
+  <div class="s12__shade"></div>
+
+  <div class="s12__copy">
+    <p class="eyebrow"><b>11</b> Let’s talk</p>
+    <h2 class="display s12__title">Let’s make<br><span class="c-gold">some noise.</span></h2>
+    <p class="s12__lead">Wishlist StripoRama on Steam, try the browser demo, and let’s talk about launch.</p>
+
+    <dl class="contacts">
+      <div><dt>Partnerships</dt><dd><a href="mailto:games@ktulhusolutions.com">games@ktulhusolutions.com</a></dd></div>
+      <div><dt>Wishlist on Steam</dt><dd>store.steampowered.com/app/4478850/StripoRama/</dd></div>
+      <div><dt>Play the demo</dt><dd>striporama.games-09b.workers.dev</dd></div>
+      <div><dt>More games</dt><dd>ktulhusolutions.com</dd></div>
+    </dl>
+  </div>
+
+  <div class="s12__qr">
+    <img src="assets/qr-steam.png" alt="QR code to the StripoRama Steam page">
+    <span>Scan to wishlist</span>
+  </div>
+  <div class="disc s12__disc"><span>18+</span></div>
+
+  <footer class="foot foot--legal">
+    <span>© Ktulhu Solutions · 2026</span>
+    <span>All characters depicted are fictional adults aged 18 or over.</span>
+    <span>12 / 12</span>
+  </footer>
+</section>
+
+</div>
+
+<script>
+/* Preview helper: deck.html?slide=3&bare=1 renders a single slide at 1280×720 for QA screenshots. */
+(function(){
+  var q = new URLSearchParams(location.search);
+  if (!q.has('bare')) return;
+  document.documentElement.classList.add('bare');
+  var n = parseInt(q.get('slide'), 10);
+  if (n) {
+    document.querySelectorAll('.slide').forEach(function(s, i){
+      if (i + 1 !== n) s.style.display = 'none';
+    });
+  }
+})();
+</script>
+</body>
+</html>
